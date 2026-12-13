@@ -140,6 +140,8 @@ Response envelope standar: `{ success: boolean, ...data }` — jangan bikin shap
 NEXT_PUBLIC_SUPABASE_URL
 NEXT_PUBLIC_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY   # server-side ONLY, tidak pernah masuk client bundle, reserved-use only
+NEXT_PUBLIC_SENTRY_DSN      # boleh publik; kosong = Sentry mati
+SENTRY_AUTH_TOKEN           # rahasia, build-time only (unggah source map); kosong = unggah dilewati
 ```
 
 Vercel project setting: nilai di-scope **per environment** (Production → project Supabase production; Preview/Development → project Supabase development bersama). Local/Dev dan Preview sengaja berbagi **1 Supabase project non-production yang sama**, bukan dua project terpisah — keputusan ini ada di Deployment Plan §2, jangan bikin project ketiga tanpa alasan baru.
