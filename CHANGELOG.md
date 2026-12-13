@@ -4,6 +4,15 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), versi mengikut
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Sentry untuk error, tracing, dan log (`@sentry/nextjs` 11.27.0, project `noble-dev/cahaya-medika`):
+  browser, server Node.js, dan edge/middleware, plus `app/global-error.tsx` untuk error render.
+  Log JSON dari `lib/shared/logger.ts` ikut masuk Sentry Logs lewat `consoleLoggingIntegration`
+  tanpa mengubah logger. Data dibuat minimal (tanpa info user, cookie, dan body request).
+  Route `app/sentry-tunnel/route.ts` meneruskan event browser ke Sentry lewat domain sendiri
+  (tunnel bawaan SDK di Vercel). Aktif hanya kalau `NEXT_PUBLIC_SENTRY_DSN` diisi. Menjalankan rekomendasi "Sentry free tier"
+  di Deployment Plan §6 / Tech Spec §6.
+
 ### Changed
 - Redesign panel admin (S6-S9): navigasi hub-only diganti sidebar/rail persisten
   (`components/admin/AdminSidebar.tsx`), dipasang lewat layout bersama baru
