@@ -9,7 +9,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), versi mengikut
   browser, server Node.js, dan edge/middleware, plus `app/global-error.tsx` untuk error render.
   Log JSON dari `lib/shared/logger.ts` ikut masuk Sentry Logs lewat `consoleLoggingIntegration`
   tanpa mengubah logger. Data dibuat minimal (tanpa info user, cookie, dan body request).
-  Aktif hanya kalau `NEXT_PUBLIC_SENTRY_DSN` diisi. Menjalankan rekomendasi "Sentry free tier"
+  Route `app/sentry-tunnel/route.ts` meneruskan event browser ke Sentry lewat domain sendiri
+  (tunnel bawaan SDK di Vercel). Aktif hanya kalau `NEXT_PUBLIC_SENTRY_DSN` diisi. Menjalankan rekomendasi "Sentry free tier"
   di Deployment Plan §6 / Tech Spec §6.
 
 ### Changed
