@@ -96,7 +96,7 @@ cp .env.example .env.local   # isi kredensial Supabase dev di .env.local
 npm run dev
 ```
 
-Migrasi database ada di `supabase/migrations/` (0001–0007) — jalankan lewat Supabase CLI atau
+Migrasi database ada di `supabase/migrations/` (0001–0007 plus `20270101004533_secure_riwayat_admin_view`) — jalankan lewat Supabase CLI atau
 Dashboard SQL Editor sebelum `npm run dev`. Bucket Storage `dokter-foto` perlu diprovision manual,
 lihat `supabase/STORAGE.md`. Untuk mengisi data contoh + akun admin demo, jalankan
 `npm run seed:demo` (sekali) lalu `npm run enrich:demo` (opsional, memperkaya data) — keduanya
@@ -104,7 +104,7 @@ butuh `SUPABASE_SERVICE_ROLE_KEY` di `.env.local`.
 
 **Catatan `next build`:** homepage publik (`app/(public)/page.tsx`) di-generate sebagai SSG dan
 query langsung ke Supabase saat build — `next build` butuh `NEXT_PUBLIC_SUPABASE_URL` &
-`NEXT_PUBLIC_SUPABASE_ANON_KEY` valid mengarah ke project dengan migrasi 0001–0007 sudah
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` valid mengarah ke project dengan semua migrasi di `supabase/migrations/` sudah
 dijalankan, kalau tidak prerendering `/` akan gagal. Ini perilaku yang diharapkan, bukan bug —
 Vercel Preview/Production sudah punya env var ini ter-scope per environment (CLAUDE.md §6).
 

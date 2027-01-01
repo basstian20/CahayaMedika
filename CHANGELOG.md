@@ -4,6 +4,15 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/), versi mengikut
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Security
+- View `riwayat_perubahan_with_admin` tidak lagi bisa dibaca role `anon`. Sebelumnya view
+  berjalan dengan privilege owner (melewati RLS) dan menampilkan email admin dari `auth.users`
+  ke siapa pun yang memegang anon key. Migrasi `20270101004533_secure_riwayat_admin_view`
+  membuat ulang view dengan `security_invoker = true` dan mengambil email lewat function
+  `private.admin_email()` di schema yang tidak diekspos PostgREST. Menutup temuan Supabase
+  security advisor 0002 (auth_users_exposed) dan 0010 (security_definer_view). Nama dan kolom
+  view tetap, jadi tidak ada perubahan kode aplikasi.
+
 ### Added
 - Sentry untuk error, tracing, dan log (`@sentry/nextjs` 11.27.0, project `noble-dev/cahaya-medika`):
   browser, server Node.js, dan edge/middleware, plus `app/global-error.tsx` untuk error render.
