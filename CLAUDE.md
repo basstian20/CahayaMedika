@@ -117,6 +117,7 @@ Response envelope standar: `{ success: boolean, ...data }` — jangan bikin shap
 0005_riwayat_perubahan.sql       -- + FK constraint bernama riwayat_perubahan_admin_id_fkey
 0006_fn_update_jadwal_dan_riwayat.sql   -- Postgres function, dipanggil via .rpc(), BUKAN dua insert terpisah
 0007_riwayat_perubahan_admin_email_view.sql   -- view riwayat_perubahan_with_admin (JOIN auth.users untuk admin_email; PostgREST tidak bisa embed auth.users)
+20270101004533_secure_riwayat_admin_view.sql -- view yang sama dibuat ulang security_invoker; admin_email lewat private.admin_email() (schema private tidak diekspos). Jangan kembalikan JOIN langsung ke auth.users di view public
 ```
 
 **Bucket Storage `dokter-foto` bukan bagian dari migrasi SQL** — provisioning lewat Supabase Dashboard/CLI config terpisah, jangan cari file migrasinya di `migrations/` (migrasi 0007 adalah view riwayat, tidak berhubungan dengan bucket).
